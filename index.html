@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>도시 열섬 효과 시뮬레이션</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    background: #f2f2f2;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:700px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1{
+    color:#333;
+}
+
+select,button{
+    padding:10px;
+    margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>도시 열섬 효과 시뮬레이션</h1>
+
+<p>
+도시 표면 종류에 따라 낮 동안 온도가 어떻게 달라지는지 확인해보세요.
+</p>
+
+<label>표면 선택</label>
+
+<select id="surface">
+<option value="asphalt">아스팔트</option>
+<option value="grass">잔디</option>
+<option value="water">물</option>
+</select>
+
+<button onclick="simulate()">시뮬레이션</button>
+
+<canvas id="tempChart"></canvas>
+
+</div>
+
+<script>
+
+let chart;
+
+function simulate(){
+
+let surface = document.getElementById("surface").value;
+
+let baseTemp = 20;
+let temps=[];
+
+for(let t=0;t<=12;t++){
+
+let temp;
+
+if(surface=="asphalt"){
+temp = baseTemp + t*2.2;
+}
+
+else if(surface=="grass"){
+temp = baseTemp + t*1.2;
+}
+
+else{
+temp = baseTemp + t*0.6;
+}
+
+temps.push(temp);
+}
+
+let labels=[];
+
+for(let i=6;i<=18;i++){
+labels.push(i+"시");
+}
+
+if(chart){
+chart.destroy();
+}
+
+let ctx=document.getElementById("tempChart");
+
+chart=new Chart(ctx,{
+type:"line",
+data:{
+labels:labels,
+datasets:[{
+label:"표면 온도 변화 (°C)",
+data:temps
+}]
+},
+options:{
+responsive:true
+}
+});
+
+}
+
+</script>
+
+</body>
+</html>
